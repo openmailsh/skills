@@ -1,6 +1,6 @@
 ---
 name: openmail
-description: Gives the agent a real email address for sending and receiving email. Use this skill when the user needs to browse an inbox folder or create, find, review, edit, send or delete an email draft; send a message to any person, service, or company; receive a reply; sign up for a website or service and confirm the account; receive a verification code, magic link, or password reset; handle an inbound support request; or interact with anything that communicates by email — even if the user doesn't say "email" explicitly and instead says things like "reach out to them", "contact support", "sign up", "wait for their reply", "check if they responded", or "subscribe".
+description: Gives the agent a real email address for sending and receiving email. Use this skill when the user needs to browse an inbox folder or create, find, review, edit, send or delete an email draft; send a message to any person, service, or company; receive a reply; sign up for a website or service and confirm the account; receive a verification code, magic link, or password reset; set up an inbox in a mail app over IMAP / SMTP; handle an inbound support request; or interact with anything that communicates by email — even if the user doesn't say "email" explicitly and instead says things like "reach out to them", "contact support", "sign up", "wait for their reply", "check if they responded", or "subscribe".
 license: MIT
 required_environment_variables:
   - name: OPENMAIL_API_KEY
@@ -176,9 +176,25 @@ Pass the subagent `OPENMAIL_API_KEY=<token>` and `OPENMAIL_INBOX_ID=<id>` in its
 openmail inbox keys revoke --inbox-id <id> --key-id <key_id>
 ```
 
+If revoke returns `409 api_key_in_use`, the key still has mail app access. Run `keys update` with `--mail-access false` ([Mail apps](#mail-apps-imap--smtp)), then revoke again.
+
 When the subagent is done, `openmail inbox delete --inbox-id <id>` removes the inbox and its mail for good. Keep it if a reply might still arrive.
 
 If your own key is pod-scoped (an operator set you up inside a pod), every inbox you create lands in that pod automatically and inherits the pod's sender rules. You can tighten a child inbox with `openmail policy block`, but not loosen what the pod allows.
+
+## Mail apps (IMAP / SMTP)
+
+When a person wants to use an inbox in Apple Mail, Outlook, Thunderbird or a phone mail app, give them a key of their own. With CLI 0.16.0 or later:
+
+```bash
+openmail inbox mail-client --inbox-id <id> --json                                    # username and servers
+openmail inbox keys create --inbox-id <id> --name "Apple Mail" --mail-access --json   # returns token, shown once
+openmail inbox keys update --inbox-id <id> --key-id <key_id> --mail-access true      # false signs mail apps out
+```
+
+Hand over: IMAP `imap.openmail.sh` port 993 and SMTP `smtp.openmail.sh` port 465, both SSL/TLS. The username is the inbox's full address and the password is the token. Give the token only to the person who asked, directly in your conversation with them. Never put it in an email, thread, ticket, shared doc, repo or log. Mint one key per person or app so you can sign one out without breaking anything else. Turning access off keeps the key working for the API.
+
+Any key that reaches the inbox can read the settings. Creating or updating a key needs an account-wide key or a pod key for the inbox's pod. Otherwise, ask whoever gave you your key, or point the person to Inbox settings → IMAP / SMTP in the [console](https://console.openmail.sh). `403 mail_client_access_unavailable` means the organisation does not have this feature yet. Tell the user and do not retry.
 
 ## Reporting problems to OpenMail
 
