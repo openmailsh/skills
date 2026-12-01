@@ -321,7 +321,7 @@ Download the bytes from the attachment's `url` using a bearer key that can read 
 | `PATCH /v1/inboxes/{id}/api-keys/{keyId}` | `{ "mailAccess": true }` or `false`. Off signs mail apps out and the key keeps working for the API. |
 | `DELETE /v1/inboxes/{id}/api-keys/{keyId}` | Revokes the key. Returns `409 api_key_in_use` while `mailAccess` is on. |
 
-Listing, creating, updating and revoking need an account-wide key or a pod key for the inbox's pod. Turning access on returns `403 mail_client_access_unavailable` until the organisation has the feature. Turning it off always works.
+Listing, creating, updating and revoking need an account-wide key or a pod key for the inbox's pod.
 
 ---
 

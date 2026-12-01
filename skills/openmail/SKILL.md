@@ -194,7 +194,7 @@ openmail inbox keys update --inbox-id <id> --key-id <key_id> --mail-access true 
 
 Hand over: IMAP `imap.openmail.sh` port 993 and SMTP `smtp.openmail.sh` port 465, both SSL/TLS. The username is the inbox's full address and the password is the token. Give the token only to the person who asked, directly in your conversation with them. Never put it in an email, thread, ticket, shared doc, repo or log. Mint one key per person or app so you can sign one out without breaking anything else. Turning access off keeps the key working for the API.
 
-Any key that reaches the inbox can read the settings. Creating or updating a key needs an account-wide key or a pod key for the inbox's pod. Otherwise, ask whoever gave you your key, or point the person to Inbox settings → IMAP / SMTP in the [console](https://console.openmail.sh). `403 mail_client_access_unavailable` means the organisation does not have this feature yet. Tell the user and do not retry.
+Any key that reaches the inbox can read the settings. Creating or updating a key needs an account-wide key or a pod key for the inbox's pod. Otherwise, ask whoever gave you your key, or point the person to Inbox settings → IMAP / SMTP in the [console](https://console.openmail.sh).
 
 ## Reporting problems to OpenMail
 
