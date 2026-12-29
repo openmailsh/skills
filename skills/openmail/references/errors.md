@@ -16,6 +16,7 @@ All errors return a consistent JSON structure:
 | Status | Code | Description | Resolution |
 |--------|------|-------------|------------|
 | 400 | `too_many_recipients` | Too many recipients for one message | Use up to 50 distinct addresses across To, Cc and Bcc |
+| 400 | `invalid_cursor` | `before` is missing from this thread or no longer visible | Fetch the newest page again without `before`. Use the first message ID from that page as `--before` only if `hasMore` is true. |
 | 400 | `invalid_mailbox_name` | Mailbox name doesn't meet format requirements | Use lowercase letters, numbers, and hyphens only (e.g. `my-agent`) |
 | 401 | `unauthorized` | Invalid or missing API key | Check `OPENMAIL_API_KEY` is set and starts with `om_` |
 | 403 | `feature_requires_paid_plan` (`custom_domain_sending`) | Free plan tried to send from an inbox on a custom domain | Tell the user to upgrade to Pro or higher, or send from an `omail.sh` inbox. Retrying fails the same way |
